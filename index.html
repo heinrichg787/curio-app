@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Curio — Tägliche Wissensimpulse</title>
+  <meta name="description" content="Tägliche 3- bis 5-minütige Wissensartikel auf Deutsch im ruhigen Magazin-Layout, mit Vorlesefunktion, Merk-Archiv und Wissenskompass.">
+  <meta name="theme-color" content="#FAF8F5" id="meta-theme-color">
+
+  <!-- PWA & iOS Home-Screen Support -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-apple-status">
+  <meta name="apple-mobile-web-app-title" content="Curio">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- Immediate Theme Initialization (no flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('curio_theme') || 'light';
+        if (['light', 'dark', 'paper'].indexOf(saved) === -1) saved = 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+        var colors = { light: '#FAF8F5', dark: '#111214', paper: '#F4ECD8' };
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', colors[saved]);
+        var apple = document.getElementById('meta-apple-status');
+        if (apple) apple.setAttribute('content', saved === 'dark' ? 'black-translucent' : 'default');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Continuous Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- Mobile Top Header (Safe Area / Dynamic Island Ready) -->
+  <header class="mobile-header" id="mobile-header">
+    <div class="mobile-header__inner">
+      <button class="brand brand--compact" id="mobile-brand-btn" type="button" aria-label="Curio Startseite">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__wordmark">Curio</span>
+      </button>
+
+      <div class="mobile-header__actions">
+        <div class="theme-segmented theme-segmented--compact" role="radiogroup" aria-label="Farb-Modus wählen">
+          <button type="button" class="theme-segmented__btn" data-theme-set="light" aria-label="Heller Modus" title="Hell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-segmented__btn" data-theme-set="paper" aria-label="Papier-Modus" title="Papier-Modus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </button>
+          <button type="button" class="theme-segmented__btn" data-theme-set="dark" aria-label="Dunkler Modus" title="Dunkel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" id="mobile-install-btn" aria-label="Zum Home-Bildschirm hinzufügen" title="App auf Home-Bildschirm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Responsive Multi-Column Editorial Shell -->
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (iPad & Laptop) -->
+    <aside class="sidebar" aria-label="Hauptnavigation">
+      <div class="sidebar__sticky">
+        <div class="sidebar__brand">
+          <button class="brand" id="desktop-brand-btn" type="button">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__text">
+              <span class="brand__wordmark">Curio</span>
+              <span class="brand__tagline">Wissensmagazin · 3–5 Min.</span>
+            </span>
+          </button>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Bereiche">
+          <button type="button" class="nav-item is-active" data-tab="heute">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            <span>Heute</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="entdecken">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Entdecken</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="archiv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span>Merk-Archiv</span>
+            <span class="nav-item__badge" id="sidebar-archive-count">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="kompass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            <span>Wissenskompass</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__cta">
+          <button type="button" class="btn btn--primary btn--full" id="sidebar-random-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+            <span>Neuer Zufalls-Impuls</span>
+          </button>
+        </div>
+
+        <div class="sidebar__section">
+          <span class="sidebar__label">Lese-Modus</span>
+          <div class="theme-segmented" role="radiogroup" aria-label="Farb-Modus">
+            <button type="button" class="theme-segmented__btn" data-theme-set="light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <span>Hell</span>
+            </button>
+            <button type="button" class="theme-segmented__btn" data-theme-set="paper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Papier</span>
+            </button>
+            <button type="button" class="theme-segmented__btn" data-theme-set="dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span>Dunkel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar__footer">
+          <button type="button" class="text-link" id="sidebar-install-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Als App installieren (PWA)</span>
+          </button>
+          <p class="sidebar__colophon">Quelle: Deutsche Wikipedia (CC BY-SA). Alle Daten bleiben lokal auf deinem Gerät.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Column -->
+    <main class="main-column" id="main-column">
+      <!-- VIEW 1: HEUTE (Daily Article + Compact Wissenskompass) -->
+      <section class="view is-active" id="view-heute" data-view="heute" aria-label="Heutiger Wissensartikel">
+        <!-- Compact Wissenskompass Strip at Top of Start Page -->
+        <div id="compact-compass-slot"></div>
+
+        <!-- Top Action Strip (Today vs Random Impulse) -->
+        <div class="edition-bar">
+          <div class="edition-bar__date" id="edition-date-label"></div>
+          <div class="edition-bar__actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-load-featured" title="Zum Artikel des Tages zurückkehren">
+              Artikel des Tages
+            </button>
+            <button type="button" class="btn btn--accent btn--sm" id="btn-random-impulse">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+              <span>Neuer Zufalls-Impuls</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Reader Container -->
+        <div id="article-stage" aria-live="polite"></div>
+      </section>
+
+      <!-- VIEW 2: ENTDECKEN (Random Impulse & Curated Topics) -->
+      <section class="view" id="view-entdecken" data-view="entdecken" aria-label="Neue Artikel entdecken" hidden>
+        <div class="view-header">
+          <span class="eyebrow">Inspiration</span>
+          <h1 class="view-title">Entdecken</h1>
+          <p class="view-subtitle">Folge deiner Neugier mit substanziellen 3- bis 5-Minuten-Artikeln aus der deutschen Wikipedia — ohne kurze Stubs.</p>
+        </div>
+
+        <div class="discover-hero-card">
+          <div class="discover-hero-card__content">
+            <span class="badge badge--accent">Kuratiert · ≥ 400 Wörter</span>
+            <h2>Lass dich von einem Thema überraschen</h2>
+            <p>Curio filtert automatisch kurze Einträge, Listen und Begriffsklärungen heraus und bereitet jeden Zufallsfund im Magazin-Layout auf.</p>
+            <div class="discover-hero-card__actions">
+              <button type="button" class="btn btn--primary" id="discover-random-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+                <span>Neuer Zufalls-Impuls</span>
+              </button>
+              <button type="button" class="btn btn--secondary" id="discover-featured-btn">
+                Heutigen Artikel des Tages öffnen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block__header">
+            <h2 class="section-block__title">Themen-Impulse</h2>
+            <span class="section-block__hint">Wähle ein Gebiet für einen passenden Artikel</span>
+          </div>
+          <div class="topic-grid" id="discover-topics-grid"></div>
+        </div>
+
+        <div class="section-block" id="recent-impulses-section" hidden>
+          <div class="section-block__header">
+            <h2 class="section-block__title">Zuletzt geladen</h2>
+            <span class="section-block__hint">Direkt wieder öffnen</span>
+          </div>
+          <div class="recent-list" id="recent-impulses-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MERK-ARCHIV (Saved Articles, Search, Filter, Notes) -->
+      <section class="view" id="view-archiv" data-view="archiv" aria-label="Merk-Archiv" hidden>
+        <div class="view-header">
+          <span class="eyebrow">Deine Bibliothek</span>
+          <h1 class="view-title">Merk-Archiv</h1>
+          <p class="view-subtitle">Gespeicherte Wissensartikel inklusive Kernaussage und deinen eigenen Gedanken — komplett lokal gespeichert.</p>
+        </div>
+
+        <div class="archive-controls">
+          <label class="search-field" for="archive-search-input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="archive-search-input" placeholder="Titel, Kernaussage oder Notiz durchsuchen …" autocomplete="off">
+            <button type="button" class="search-field__clear" id="archive-search-clear" aria-label="Suche leeren" hidden>&times;</button>
+          </label>
+          <div class="filter-chips" id="archive-category-filters" role="tablist" aria-label="Nach Kategorie filtern"></div>
+        </div>
+
+        <div id="archive-list-container"></div>
+      </section>
+
+      <!-- VIEW 4: WISSENSKOMPASS (Detailed Reading Analytics & Topic Breakdown) -->
+      <section class="view" id="view-kompass" data-view="kompass" aria-label="Wissenskompass" hidden>
+        <div class="view-header">
+          <span class="eyebrow">Dein Lernprofil</span>
+          <h1 class="view-title">Wissenskompass</h1>
+          <p class="view-subtitle">Verfolge deine täglichen 3-Minuten-Impulse, deine gesammelte Lesezeit und die Balance deiner Themengebiete.</p>
+        </div>
+
+        <div id="full-compass-slot"></div>
+      </section>
+    </main>
+
+    <!-- Right Contextual Rail (Wide Laptop / Desktop) -->
+    <aside class="context-rail" id="context-rail" aria-label="Begleitinformationen">
+      <div class="context-rail__sticky">
+        <div class="rail-card" id="rail-outline-card">
+          <div class="rail-card__head">
+            <span class="eyebrow">Aktueller Artikel</span>
+          </div>
+          <div id="rail-article-meta"></div>
+        </div>
+
+        <div class="rail-card" id="rail-compass-card">
+          <div class="rail-card__head">
+            <span class="eyebrow">Wissenskompass</span>
+            <button type="button" class="text-link text-link--sm" data-tab-jump="kompass">Details &rarr;</button>
+          </div>
+          <div id="rail-compass-summary"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fixed Bottom Navigation (iPhone / Mobile) -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav__item is-active" data-tab="heute">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span>Heute</span>
+    </button>
+
+    <button type="button" class="bottom-nav__item" data-tab="entdecken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>Entdecken</span>
+    </button>
+
+    <button type="button" class="bottom-nav__item" data-tab="archiv">
+      <span class="bottom-nav__icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span class="bottom-nav__dot" id="mobile-archive-badge" hidden>0</span>
+      </span>
+      <span>Merk-Archiv</span>
+    </button>
+
+    <button type="button" class="bottom-nav__item" data-tab="kompass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      <span>Kompass</span>
+    </button>
+  </nav>
+
+  <!-- PWA Install / Add to Home Screen Modal -->
+  <div class="modal-backdrop" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-sheet__header">
+        <div>
+          <span class="eyebrow">Web-App (PWA)</span>
+          <h2 id="install-modal-title">Curio zum Home-Bildschirm hinzufügen</h2>
+        </div>
+        <button type="button" class="icon-btn" id="install-modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-sheet__body">
+        <p>Installiere Curio wie eine native App auf deinem iPhone, iPad oder Laptop — ganz ohne App Store und mit Offline-Speicher für deine gemerkten Artikel.</p>
+        <div id="native-install-wrap" hidden>
+          <button type="button" class="btn btn--primary btn--full" id="native-install-trigger">Jetzt als App installieren</button>
+        </div>
+        <ol class="install-steps">
+          <li><strong>iPhone &amp; iPad (Safari):</strong> Tippe unten auf das <em>Teilen</em>-Symbol und wähle <strong>„Zum Home-Bildschirm“</strong>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Klicke rechts in der Adressleiste auf das <em>Installieren</em>-Symbol.</li>
+        </ol>
+        <p class="modal-sheet__note">Tipp: Auf dem iPhone kannst du außerdem horizontal wischen, um zwischen Heute, Entdecken, Merk-Archiv und Kompass zu wechseln.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Curio Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1C1A"/>
+      <stop offset="100%" stop-color="#121110"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D46546"/>
+      <stop offset="100%" stop-color="#B84A2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#F4ECD8" stroke-opacity="0.14" stroke-width="4"/>
+  <path d="M332 178 A112 112 0 1 0 332 334" fill="none" stroke="#FAF6EE" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="332" cy="256" r="24" fill="url(#accent)"/>
+</svg>
